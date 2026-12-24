@@ -1,8 +1,8 @@
 import os
 from urllib.parse import quote_plus
-from detenv import load_dotenv
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchmy.orm import declarative_base, sessionmaker
+from sqlalchemy.orm import declarative_base, sessionmaker
 
 load_dotenv()
 
@@ -12,7 +12,7 @@ if not DATABASE_URL:
     user = os.getenv("POSTGRES_USER","postgres")
     password = quote_plus(os.getenv("POSTGRES_PASSWORD","mani1510"))
     host = os.getenv("POSTGRES_HOST","localhost")
-    port = os.get("POSTGRES_PORT","5432")
+    port = os.getenv("POSTGRES_PORT", "5432")
     db = os.getenv("POSTGRES_DB","student_db")
     DATABASE_URL = f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{db}"
 
